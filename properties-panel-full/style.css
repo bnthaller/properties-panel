@@ -1,0 +1,260 @@
+/* Custom styles for the Inter font and general body styling */
+html {
+    height: 100%;
+    overflow: hidden; /* Prevents browser scrollbar */
+}
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+    background-color: #f0f4f8; 
+    margin: 0;
+    padding: 20px; /* Add some padding for smaller screens */
+    box-sizing: border-box; 
+}
+
+/* Specific styles for the fixed-size widget container */
+#widgetContainer {
+    width: 1860px;
+    height: 820px;
+    /* The following lines ensure it doesn't overflow on very small screens,
+        allowing it to shrink and scroll if the viewport is smaller than the fixed size. */
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: auto; /* Add scroll if content exceeds fixed size, preventing browser scroll */
+}
+
+/* Custom font size for buttons */
+.button-text-13px {
+    font-size: 13px;
+}
+
+/* Style for active button */
+.button-active {
+    background-color: #1C4583; 
+    border-bottom: 4px solid #FF5722; 
+}
+
+/* Styles for the new transparent buttons */
+.transparent-button {
+    background-color: transparent;
+    border: 1px solid #1C4583;
+    color: #1C4583;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.transparent-button:hover {
+    background-color: #1C4583;
+    color: white;
+}
+
+/* Style for the "Remove" button when active (default state for remove) */
+.remove-button-active {
+    background-color: transparent; 
+    border: 1px solid #FF5722;
+    color: #FF5722; 
+}
+
+.remove-button-active:hover {
+    background-color: #FF5722; 
+    color: white; 
+    border-color: #FF5722; 
+}
+
+/* New styles for the arrow buttons */
+.arrow-button {
+    background-color: #1C4583;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.arrow-button:hover {
+    background-color: #153664;
+}
+
+.arrow-button svg path {
+    stroke: white;
+    stroke-width: 2.5; /* Increased stroke-width for more weight */
+}
+
+/* Modal specific styles */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 900px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.modal-close-button:hover,
+.modal-close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Message Box Modal */
+#messageBoxModal {
+    position: fixed;
+    z-index: 1001; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: none; /* Ensure it is hidden by default */
+    align-items: center;
+    justify-content: center;
+}
+
+#messageBoxContent {
+    background-color: #fefefe;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+}
+
+#messageBoxText {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#messageBoxOkButton {
+    background-color: #1C4583;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+#messageBoxOkButton:hover {
+    background-color: #153664;
+}
+
+/* Styles for search input and clear button container */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 192px; /* Adjusted width to accommodate the button */
+}
+
+.search-input {
+    padding-right: 28px; /* Make space for the clear button */
+    flex-grow: 1;
+}
+
+.clear-search-button {
+    position: absolute;
+    right: 2px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #000;
+    cursor: pointer;
+    padding: 0 5px;
+    line-height: 1;
+    display: none; /* Hidden by default */
+}
+
+/* Orange outline for new group input */
+.new-group-input-outline {
+    outline: 2px solid #FF5722;
+    outline-offset: 2px;
+}
+
+/* Orange outline for enabled dropdowns and permission checkboxes */
+.dropdown-outline {
+    outline: 2px solid #FF5722;
+    outline-offset: 2px;
+}
+
+/* ===============================
+   Applied Categories: Actions UI
+   =============================== */
+.action-btn {
+    background-color: transparent;
+    border: 1px solid;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* View & Edit buttons (blue outline) */
+.view-edit-btn {
+    border-color: #1C4583;
+    color: #1C4583;
+}
+.view-edit-btn:hover {
+    background-color: #1C4583;
+    color: white;
+}
+
+/* Delete button (orange outline) */
+.delete-btn {
+    border-color: #FF5722;
+    color: #FF5722;
+}
+.delete-btn:hover {
+    background-color: #FF5722;
+    color: white;
+}
+
+/* Spacing for action buttons inside the actions cell */
+.actions-inline {
+    display: inline-flex;
+    gap: 6px;
+}
